@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container mt-5 p-5">
+        <form class="row" action="/create" method="POST">
+            <input class="mb-2" type="text" name="name" placeholder="Enter title" required>
+            <textarea class="mb-2" name="description" placeholder="Enter description" required></textarea>
+            <button class="btn btn-primary w-25" type="submit" value="Create">Create</button>
+        </form>
+    </div>
+    <div>
+        <% if(files.length > 0) {%>
+        <div class="d-flex flex-wrap justify-content-center">
+            <% files.forEach(function(file){%>
+            <div class="shadow card p-2 m-2 w-25 row">
+                <h4 class=""><%=file.replace('.txt', '')%></h4>
+                <div style="display: flex;justify-content: space-evenly;">
+                    <a class="" href="/description/<%=file%>">read more</a>
+                    <a class="d-flow" href="/edit/<%=file%>">edit</a>
+                    <a class="d-flow" href="/">delete</a>
+                </div>
+            </div>
+            <%})%>
+        </div>
+        <%}else{%>
+        <h3 class="text-center">No notes yet</h3>
+        <%}%>
+    </div>
+</body>
+</html>
